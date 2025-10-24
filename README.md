@@ -10,39 +10,39 @@ Aplikasi mobile Islami yang membantu Muslim dalam meningkatkan ibadah dan ilmu a
 Fitur • Instalasi • Dokumentasi • Kontribusi
 </div>
 
-📱 Tentang MySoul
-MySoul adalah aplikasi mobile berbasis Flutter yang dirancang untuk membantu umat Muslim dalam menjalankan ibadah sehari-hari. Dengan antarmuka yang modern dan fitur-fitur lengkap, MySoul menjadi pendamping spiritual digital yang sempurna.
-✨ Fitur Utama
-FiturDeskripsi🕌 Jadwal Sholat Real-timeWaktu sholat otomatis berdasarkan lokasi GPS dengan API Aladhan📅 Kalender HijriyahKonversi otomatis tanggal Masehi ke Hijriyah🧭 Arah KiblatKompas digital dengan GPS untuk menemukan arah kiblat📖 Al-Qur'an DigitalBaca Al-Qur'an dengan fitur pencarian dan bookmark🤲 Doa & DzikirKumpulan doa harian dengan teks Arab, Latin, dan artinya📿 Tasbih DigitalCounter dzikir interaktif dengan fitur reset📰 Artikel IslamiArtikel edukasi dengan kategori Ibadah, Akhlak, Fiqih, Muamalah👤 Profil & StatistikTracking aktivitas ibadah harian🌓 Dark/Light ModeTema gelap dan terang untuk kenyamanan mata🔔 NotifikasiPengingat waktu sholat (coming soon)
+Tentang MySoul
+MySoul adalah aplikasi mobile berbasis Flutter yang dirancang untuk membantu umat Muslim dalam menjalankan ibadah sehari-hari. Dengan antarmuka yang modern dan fitur-fitur lengkap, MySoul menjadi pendamping spiritual digital yang sempurna. 
+Fitur Utama
+FiturDeskripsi Jadwal Sholat Real-timeWaktu sholat otomatis berdasarkan lokasi GPS dengan API Aladhan Kalender HijriyahKonversi otomatis tanggal Masehi ke Hijriyah Arah KiblatKompas digital dengan GPS untuk menemukan arah kiblat Al-Qur'an DigitalBaca Al-Qur'an dengan fitur pencarian dan bookmark Doa & DzikirKumpulan doa harian dengan teks Arab, Latin, dan artinya Tasbih DigitalCounter dzikir interaktif dengan fitur reset Artikel IslamiArtikel edukasi dengan kategori Ibadah, Akhlak, Fiqih, Muamalah Profil & StatistikTracking aktivitas ibadah harian Dark/Light ModeTema gelap dan terang untuk kenyamanan mata NotifikasiPengingat waktu sholat (coming soon)
 
-📁 Struktur Folder Project
+Struktur Folder Project
 mysoul_app/
 │
 ├── android/                          # Konfigurasi Android
 │   ├── app/
 │   │   └── src/
 │   │       └── main/
-│   │           └── AndroidManifest.xml   # ⚙️ Setup permissions Android
+│   │           └── AndroidManifest.xml   # Setup permissions Android
 │   └── build.gradle
 │
 ├── ios/                              # Konfigurasi iOS
 │   └── Runner/
-│       └── Info.plist                # ⚙️ Setup permissions iOS
+│       └── Info.plist                # Setup permissions iOS
 │
-├── lib/                              # 📂 FOLDER UTAMA APLIKASI
+├── lib/                              # FOLDER UTAMA APLIKASI
 │   │
-│   ├── main.dart                     # 🚀 Entry point aplikasi
+│   ├── main.dart                     # Entry point aplikasi
 │   │
-│   ├── models/                       # 📊 Data Models
+│   ├── models/                       # Data Models
 │   │   ├── prayer_time_model.dart    # Model jadwal sholat
 │   │   ├── hijri_date_model.dart     # Model kalender Hijriyah
 │   │   └── article_model.dart        # Model artikel
 │   │
-│   ├── services/                     # 🔌 API & Services
+│   ├── services/                     # API & Services
 │   │   ├── prayer_api_service.dart   # Service API Aladhan (Jadwal Sholat & Kiblat)
 │   │   └── article_service.dart      # Service data artikel lokal
 │   │
-│   ├── screens/                      # 📱 Halaman UI
+│   ├── screens/                      # Halaman UI
 │   │   ├── home_screen.dart          # Home - Dashboard utama
 │   │   ├── quran_screen.dart         # Al-Qur'an - Daftar surah
 │   │   ├── doa_screen.dart           # Doa & Dzikir + Tasbih
@@ -50,25 +50,25 @@ mysoul_app/
 │   │   ├── article_screen.dart       # Artikel Islami
 │   │   └── profile_screen.dart       # Profil & Pengaturan
 │   │
-│   └── widgets/                      # 🧩 Reusable Components (optional)
+│   └── widgets/                      # Reusable Components (optional)
 │       ├── prayer_card.dart
 │       ├── feature_card.dart
 │       └── custom_button.dart
 │
-├── assets/                           # 🖼️ Asset (images, fonts, icons)
+├── assets/                           # Asset (images, fonts, icons)
 │   ├── images/
 │   ├── fonts/
 │   └── icons/
 │
-├── test/                             # 🧪 Unit & Widget Tests
+├── test/                             # Unit & Widget Tests
 │   └── widget_test.dart
 │
-├── pubspec.yaml                      # 📦 Dependencies & Assets
-├── README.md                         # 📖 Dokumentasi ini
-├── .gitignore                        # 🚫 Git ignore rules
-└── analysis_options.yaml             # 🔍 Dart analyzer rules
+├── pubspec.yaml                      # Dependencies & Assets
+├── README.md                         # Dokumentasi ini
+├── .gitignore                        # Git ignore rules
+└── analysis_options.yaml             # Dart analyzer rules
 
-🛠️ Teknologi & Dependencies
+Teknologi & Dependencies
 Framework & Language
 
 Flutter SDK: ^3.24.0
@@ -98,7 +98,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^3.0.0           # Linting rules
 
-🚀 Instalasi
+Instalasi
 Prasyarat
 Pastikan sudah terinstal:
 
@@ -167,7 +167,7 @@ flutter build appbundle --release
 # iOS
 flutter build ios --release
 
-📖 Dokumentasi API
+Dokumentasi API
 1. Aladhan Prayer Times API
 Endpoint: https://api.aladhan.com/v1/timings
 Parameter:
@@ -336,17 +336,17 @@ Image Optimization: Gunakan emoji/icon bawaan untuk performa lebih baik
 State Management: Gunakan setState() efisien, hindari rebuild berlebihan
 
 Metrics Target
-MetricTargetStatusApp Size< 20 MB✅Cold Start< 3s✅API Response< 2s✅Frame Rate60 FPS✅Memory Usage< 150 MB✅
+MetricTargetStatusApp Size< 20 MB Cold Start< 3s API Response< 2s Frame Rate60 FPS Memory Usage< 150 MB
 
-🔐 Privacy & Security
+Privacy & Security
 
-✅ Tidak menyimpan data pribadi pengguna di server
-✅ Location data hanya digunakan untuk fitur lokal
-✅ Tidak ada tracking/analytics pihak ketiga
-✅ Open source - kode dapat diaudit
+Tidak menyimpan data pribadi pengguna di server
+Location data hanya digunakan untuk fitur lokal
+Tidak ada tracking/analytics pihak ketiga
+Open source - kode dapat diaudit
 
 
-🗺️ Roadmap
+Roadmap
 Version 1.1.0 (Q2 2025)
 
  Push notification untuk adzan
@@ -369,7 +369,7 @@ Version 2.0.0 (Q4 2025)
  Leaderboard ibadah
 
 
-👥 Kontribusi
+Kontribusi
 Kontribusi sangat diterima! Ikuti langkah berikut:
 
 Fork repository ini
@@ -387,7 +387,7 @@ Write unit tests untuk business logic
 Update README jika ada perubahan struktur
 
 
-📄 License
+License
 Project ini menggunakan MIT License - lihat file LICENSE untuk detail.
 MIT License
 
@@ -397,30 +397,21 @@ Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction...
 
-👨‍💻 Developer
-Developed with ❤️ by [Your Name]
+Developer
+Developed with ❤️ by [azzahranabila]
 
-📧 Email: your.email@example.com
-🌐 Website: https://yourwebsite.com
-💼 LinkedIn: linkedin.com/in/yourprofile
-🐦 Twitter: @yourhandle
+Email: azzahranabila.ara@gmail.com
+Website: 
+LinkedIn: 
+Twitter: 
 
 
-🙏 Acknowledgments
+Acknowledgments
 
 Aladhan API - Jadwal sholat & arah kiblat
 Flutter Team - Framework yang luar biasa
 Hijri Package - Kalender Hijriyah
 Semua kontributor open source
-
-
-📞 Support
-Jika ada pertanyaan atau butuh bantuan:
-
-📧 Email: support@mysoul.app
-💬 Discord: Join Server
-🐛 Issues: GitHub Issues
-
 
 <div align="center">
 Dibuat dengan ❤️ untuk umat Muslim di seluruh dunia
