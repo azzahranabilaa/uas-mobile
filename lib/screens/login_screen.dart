@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'register_screen.dart';
-import '../services/main_screen.dart';
+import '../main.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
-
+  const LoginScreen({super.key});
+  
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
@@ -15,8 +15,28 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isPasswordVisible = false;
-  bool _rememberMe = false;
   bool _isLoading = false;
+
+  // ✅ TAMBAHAN: DEBUG METHOD
+  @override
+  void initState() {
+    super.initState();
+    _debugCheckStorage();
+  }
+
+  // ✅ TAMBAHAN: CEK STORAGE SAAT BUKA LOGIN SCREEN
+  Future<void> _debugCheckStorage() async {
+    final isLoggedIn = await AuthService.isLoggedIn();
+    final isGuest = await AuthService.isGuest();
+    final currentUser = await AuthService.getCurrentUser();
+    
+    print('========== DEBUG AUTH ==========');
+    print('Is Logged In: $isLoggedIn');
+    print('Is Guest: $isGuest');
+    print('Current User: ${currentUser?.email}');
+    await AuthService.debugPrintAllUsers();
+    print('================================');
+  }
 
   @override
   void dispose() {
@@ -25,32 +45,117 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  /// ✅ LOGIN DENGAN ERROR HANDLING LENGKAP
   Future<void> _login() async {
-    if (_formKey.currentState!.validate()) {
-      setState(() => _isLoading = true);
+    // Hapus keyboard
+    FocusScope.of(context).unfocus();
+    
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
 
-      final success = await AuthService.login(
-        _emailController.text.trim(),
-        _passwordController.text,
+    setState(() => _isLoading = true);
+
+    try {
+      final result = await AuthService.login(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
       );
 
       setState(() => _isLoading = false);
-
+      
       if (!mounted) return;
 
-      if (success) {
+      // Tampilkan snackbar dengan pesan
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              Icon(
+                result['success'] ? Icons.check_circle : Icons.error,
+                color: Colors.white,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  result['message'],
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: result['success'] 
+              ? const Color(0xFF10B981) 
+              : const Color(0xFFEF4444),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          duration: const Duration(seconds: 3),
+        ),
+      );
+
+      // Jika login berhasil, navigate ke MainScreen
+      if (result['success']) {
+        await Future.delayed(const Duration(milliseconds: 500));
+        if (!mounted) return;
+        
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (_) => const MainScreen()),
         );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Email atau password salah!'),
-            backgroundColor: Colors.red,
-          ),
-        );
       }
+    } catch (e) {
+      setState(() => _isLoading = false);
+      
+      if (!mounted) return;
+      
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              const Icon(Icons.error, color: Colors.white),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text('Terjadi kesalahan: ${e.toString()}'),
+              ),
+            ],
+          ),
+          backgroundColor: const Color(0xFFEF4444),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      );
+    }
+  }
+
+  /// ✅ GUEST MODE
+  Future<void> _guest() async {
+    setState(() => _isLoading = true);
+    
+    try {
+      await AuthService.continueAsGuest();
+      setState(() => _isLoading = false);
+      
+      if (!mounted) return;
+      
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const MainScreen()),
+      );
+    } catch (e) {
+      setState(() => _isLoading = false);
+      
+      if (!mounted) return;
+      
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error: ${e.toString()}'),
+          backgroundColor: Colors.red,
+        ),
+      );
     }
   }
 
@@ -60,12 +165,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color(0xFFF0FDF4),
-              Color(0xFFCCFBF1),
-            ],
+            colors: [Color(0xFFF0FDF4), Color(0xFFCCFBF1)],
           ),
         ),
         child: SafeArea(
@@ -75,7 +175,6 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Form(
                 key: _formKey,
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     // Logo
                     Container(
@@ -101,23 +200,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-
-                    // Title
+                    
                     const Text(
                       'Selamat Datang',
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2937),
                       ),
                     ),
                     const SizedBox(height: 8),
+                    
                     Text(
                       'Masuk ke akun MySoul Anda',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[600],
-                      ),
+                      style: TextStyle(color: Colors.grey[600]),
                     ),
                     const SizedBox(height: 40),
 
@@ -136,9 +231,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
                         decoration: const InputDecoration(
                           labelText: 'Email',
-                          prefixIcon: Icon(Icons.email_outlined, color: Color(0xFF059669)),
+                          prefixIcon: Icon(
+                            Icons.email_outlined,
+                            color: Color(0xFF059669),
+                          ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(Radius.circular(16)),
                             borderSide: BorderSide.none,
@@ -146,12 +245,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           filled: true,
                           fillColor: Colors.white,
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Email tidak boleh kosong';
+                        validator: (v) {
+                          if (v == null || v.trim().isEmpty) {
+                            return 'Email wajib diisi';
                           }
-                          if (!value.contains('@')) {
-                            return 'Email tidak valid';
+                          if (!v.contains('@') || !v.contains('.')) {
+                            return 'Format email tidak valid';
                           }
                           return null;
                         },
@@ -174,16 +273,25 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: TextFormField(
                         controller: _passwordController,
                         obscureText: !_isPasswordVisible,
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _login(),
                         decoration: InputDecoration(
                           labelText: 'Password',
-                          prefixIcon: const Icon(Icons.lock_outlined, color: Color(0xFF059669)),
+                          prefixIcon: const Icon(
+                            Icons.lock_outlined,
+                            color: Color(0xFF059669),
+                          ),
                           suffixIcon: IconButton(
                             icon: Icon(
-                              _isPasswordVisible ? Icons.visibility_off : Icons.visibility,
-                              color: Colors.grey,
+                              _isPasswordVisible
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                              color: Colors.grey[600],
                             ),
                             onPressed: () {
-                              setState(() => _isPasswordVisible = !_isPasswordVisible);
+                              setState(() {
+                                _isPasswordVisible = !_isPasswordVisible;
+                              });
                             },
                           ),
                           border: const OutlineInputBorder(
@@ -193,47 +301,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           filled: true,
                           fillColor: Colors.white,
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Password tidak boleh kosong';
+                        validator: (v) {
+                          if (v == null || v.isEmpty) {
+                            return 'Password wajib diisi';
                           }
-                          if (value.length < 6) {
+                          if (v.length < 6) {
                             return 'Password minimal 6 karakter';
                           }
                           return null;
                         },
                       ),
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Remember Me & Forgot Password
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Checkbox(
-                              value: _rememberMe,
-                              onChanged: (value) {
-                                setState(() => _rememberMe = value!);
-                              },
-                              activeColor: const Color(0xFF059669),
-                            ),
-                            const Text('Ingat Saya'),
-                          ],
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Fitur reset password segera hadir')),
-                            );
-                          },
-                          child: const Text(
-                            'Lupa Password?',
-                            style: TextStyle(color: Color(0xFF059669)),
-                          ),
-                        ),
-                      ],
                     ),
                     const SizedBox(height: 24),
 
@@ -245,6 +322,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         onPressed: _isLoading ? null : _login,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF059669),
+                          disabledBackgroundColor: Colors.grey[300],
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),
@@ -269,25 +347,39 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
-                    // Divider
-                    Row(
-                      children: [
-                        Expanded(child: Divider(color: Colors.grey[300])),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Text(
-                            'atau',
-                            style: TextStyle(color: Colors.grey[600]),
+                    // Guest Button
+                    SizedBox(
+                      width: double.infinity,
+                      height: 54,
+                      child: OutlinedButton.icon(
+                        onPressed: _isLoading ? null : _guest,
+                        icon: const Icon(
+                          Icons.arrow_forward,
+                          color: Color(0xFF059669),
+                        ),
+                        label: const Text(
+                          'Lewati, Lanjut Tanpa Login',
+                          style: TextStyle(
+                            color: Color(0xFF059669),
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Expanded(child: Divider(color: Colors.grey[300])),
-                      ],
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(
+                            color: Color(0xFF059669),
+                            width: 2,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 24),
 
-                    // Register Button
+                    // Register Link
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -296,12 +388,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(color: Colors.grey[600]),
                         ),
                         TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => const RegisterScreen()),
-                            );
-                          },
+                          onPressed: _isLoading
+                              ? null
+                              : () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const RegisterScreen(),
+                                    ),
+                                  );
+                                },
                           child: const Text(
                             'Daftar',
                             style: TextStyle(
@@ -311,6 +407,38 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ],
+                    ),
+
+                    // Info Banner
+                    const SizedBox(height: 20),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF10B981).withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFF10B981).withOpacity(0.3),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.info_outline,
+                            color: Color(0xFF059669),
+                            size: 20,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Login sekali, tidak perlu login lagi di kunjungan berikutnya',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey[700],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),

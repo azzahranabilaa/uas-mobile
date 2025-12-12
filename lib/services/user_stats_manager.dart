@@ -8,6 +8,27 @@ class UserStatsManager {
   static const String _streakDaysKey = 'streak_days';
   static const String _lastActivityKey = 'last_activity_date';
 
+  // NEW: language preference key
+  static const String _languageKey = 'preferred_language';
+
+  // NEW: supported languages (code -> display name)
+  // Tambahkan / edit daftar ini sesuai kebutuhan aplikasi
+  static final List<Map<String, String>> supportedLanguages = [
+    {'code': 'en', 'name': 'English'},
+    {'code': 'id', 'name': 'Bahasa Indonesia'},
+    {'code': 'ar', 'name': 'العربية'},
+    {'code': 'es', 'name': 'Español'},
+    {'code': 'fr', 'name': 'Français'},
+    {'code': 'de', 'name': 'Deutsch'},
+    {'code': 'zh', 'name': '中文'},
+    {'code': 'hi', 'name': 'हिन्दी'},
+    {'code': 'pt', 'name': 'Português'},
+    {'code': 'ru', 'name': 'Русский'},
+    {'code': 'ja', 'name': '日本語'},
+    {'code': 'tr', 'name': 'Türkçe'},
+    {'code': 'ms', 'name': 'Bahasa Melayu'},
+  ];
+
   // Get stats
   static Future<Map<String, int>> getUserStats() async {
     final prefs = await SharedPreferences.getInstance();
@@ -17,7 +38,25 @@ class UserStatsManager {
       'articleCount': prefs.getInt(_articleCountKey) ?? 0,
       'bookmarkCount': prefs.getInt(_bookmarkCountKey) ?? 0,
       'streakDays': prefs.getInt(_streakDaysKey) ?? 0,
+      // NEW: bahasa tidak termasuk di map int, tapi bisa diambil terpisah via getPreferredLanguage
     };
+  }
+
+  // NEW: ambil bahasa pilihan (kode), null jika belum diset
+  static Future<String?> getPreferredLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_languageKey);
+  }
+
+  // NEW: set bahasa pilihan (kode)
+  static Future<void> setPreferredLanguage(String code) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_languageKey, code);
+  }
+
+  // NEW: helper untuk mengambil daftar bahasa (sinkron)
+  static List<Map<String, String>> getSupportedLanguages() {
+    return supportedLanguages;
   }
 
   // Prayer tracking
@@ -86,5 +125,7 @@ class UserStatsManager {
     await prefs.remove(_bookmarkCountKey);
     await prefs.remove(_streakDaysKey);
     await prefs.remove(_lastActivityKey);
+    // NEW: juga hapus bahasa saat reset penuh jika perlu
+    await prefs.remove(_languageKey);
   }
 }

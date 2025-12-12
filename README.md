@@ -1,5 +1,3 @@
-
-
 🌙 MySoul - Aplikasi Islami Mobile
 <div align="center">
 Tampilkan Gambar
@@ -168,7 +166,14 @@ flutter build appbundle --release
 flutter build ios --release
 
 📖 Dokumentasi API
-1. Aladhan Prayer Times API
+No	Endpoint API	Fungsi Utama
+1	https://api.myquran.com/v1/sholat/jadwal > Menampilkan jadwal sholat harian berdasarkan kota dan tanggal
+2	https://api.quran.gading.dev/surah > Menampilkan daftar surah lengkap
+4	https://muslim-api-three.vercel.app/v1 > Menampilkan doa-doa harian
+5	https://api.hadith.gading.dev > Menampilkan daftar semua kitab hadith yang tersedia
+6	https://api.aladhan.com/v1/qibla/{latitude}/{longitude} > Menentukan arah Qiblat
+
+> . Aladhan Prayer Times API
 Endpoint: https://api.aladhan.com/v1/timings
 Parameter:
 
@@ -198,7 +203,7 @@ json{
     }
   }
 }
-2. Aladhan Qibla Direction API
+>. Aladhan Qibla Direction API
 Endpoint: https://api.aladhan.com/v1/qibla/{latitude}/{longitude}
 Response:
 json{
@@ -350,7 +355,6 @@ MetricTargetStatusApp Size< 20 MB✅Cold Start< 3s✅API Response< 2s✅Frame Ra
 Version 1.1.0 (Q2 2025)
 
  Push notification untuk adzan
- Audio tilawah Al-Qur'an
  Bookmark ayat favorit
  Widget home screen
 
@@ -417,9 +421,9 @@ Semua kontributor open source
 📞 Support
 Jika ada pertanyaan atau butuh bantuan:
 
-📧 Email: support@mysoul.app
-💬 Discord: Join Server
-🐛 Issues: GitHub Issues
+📧 Email: azzahranabila.ara@gmail.com
+💬 Discord: azzahranabila_
+
 
 
 <div align="center">
