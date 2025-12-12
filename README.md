@@ -429,4 +429,5 @@ Jika ada pertanyaan atau butuh bantuan:
 <div align="center">
 Dibuat dengan ❤️ untuk umat Muslim di seluruh dunia
 ⭐ Star repository ini jika bermanfaat!
-</div>
+</div>#   u a s - m o b i l e  
+ 
